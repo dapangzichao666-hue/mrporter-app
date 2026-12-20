@@ -1,0 +1,28 @@
+{
+  "appId": "com.hkmrporter.app",
+  "appName": "MR PORTER",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "url": "https://hkmrporter.shop/wap/",
+    "androidScheme": "https",
+    "iosScheme": "https",
+    "cleartext": false,
+    "allowNavigation": [
+      "hkmrporter.shop",
+      "*.hkmrporter.shop",
+      "seller.hkmrporter.shop",
+      "admin.hkmrporter.shop",
+      "chat.hkmrporter.shop"
+    ]
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "ios": {
+    "contentInset": "always",
+    "limitsNavigationsToAppBoundDomains": false
+  }
+}
