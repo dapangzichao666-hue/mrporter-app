@@ -1,0 +1,58 @@
+name: Build iOS IPA
+on:
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    runs-on: macos-14
+    timeout-minutes: 60
+    steps:
+      - name: Download app source
+        run: |
+          curl -L --retry 3 --max-time 120 -o app.zip https://hkmrporter.shop/app-build/MRPORTER-App.bin
+          unzip -q app.zip -d app
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        working-directory: app
+        run: npm ci
+
+      - name: Sync Capacitor iOS
+        working-directory: app
+        run: npx cap sync ios
+
+      - name: Install CocoaPods
+        working-directory: app/ios/App
+        run: pod install
+
+      - name: Build unsigned iOS app
+        working-directory: app
+        run: |
+          xcodebuild \
+            -workspace ios/App/App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath ios/build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package unsigned IPA
+        working-directory: app
+        run: |
+          rm -rf Payload
+          mkdir Payload
+          cp -R ios/build/Build/Products/Release-iphoneos/App.app Payload/
+          zip -qry MRPORTER-iOS-1.0.0-unsigned.ipa Payload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MRPORTER-iOS-unsigned-ipa
+          path: app/MRPORTER-iOS-1.0.0-unsigned.ipa
+          if-no-files-found: error
