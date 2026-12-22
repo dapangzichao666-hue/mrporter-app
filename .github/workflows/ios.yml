@@ -14,7 +14,7 @@ on:
 
 jobs:
   build-ios:
-    runs-on: macos-13
+    runs-on: macos-14
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -62,5 +62,6 @@ jobs:
           name: MRPORTER-iOS-unsigned-ipa
           path: MRPORTER-iOS-1.0.1-unsigned.ipa
           if-no-files-found: error
+
 
 
