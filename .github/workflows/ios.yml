@@ -54,11 +54,12 @@ jobs:
           rm -rf Payload
           mkdir Payload
           cp -R ios/build/Build/Products/Release-iphoneos/App.app Payload/
-          zip -qry MRPORTER-iOS-1.0.0-unsigned.ipa Payload
+          zip -qry MRPORTER-iOS-1.0.1-unsigned.ipa Payload
 
       - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
           name: MRPORTER-iOS-unsigned-ipa
-          path: MRPORTER-iOS-1.0.0-unsigned.ipa
+          path: MRPORTER-iOS-1.0.1-unsigned.ipa
           if-no-files-found: error
+
